@@ -15,6 +15,7 @@ class Personalidade(models.Model):
     destaque_principal = models.BooleanField(default=False, help_text="Marque para exibir no topo da tela Personalidades")
     criado_em = models.DateTimeField(auto_now_add=True)
 
+
     def __str__(self):
         return self.nome
 
