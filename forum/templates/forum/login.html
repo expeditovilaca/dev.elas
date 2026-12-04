@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Acesso — ELAS.dev{% endblock %}
+
+{% block content %}
+<div style="max-width: 480px; margin: 40px auto;">
+    <h1 class="section-title">Acesso ao Portal</h1>
+    <span class="section-subtitle">■ Entre como Usuário ou Administrador</span>
+
+    <div class="box-panel">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Nome de Usuário</label>
+                <input type="text" name="username" class="form-control" required placeholder="Ex: maria.silva">
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" name="password" class="form-control" required placeholder="Digite sua senha">
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="submit" name="acao" value="entrar" class="btn-pill" style="flex: 1;">Entrar</button>
+                <button type="submit" name="acao" value="cadastrar" class="btn-pill btn-outline" style="flex: 1;">Criar Conta</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
