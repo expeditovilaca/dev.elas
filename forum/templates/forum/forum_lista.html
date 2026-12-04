@@ -1,14 +1,132 @@
 {% extends 'base.html' %}
+{% block title %}Blog & Fórum — ELAS.dev{% endblock %}
+
 {% block content %}
-<h2>Fórum de Discussões</h2>
-<div class="card">
-    <h3>Sub-representação nas disciplinas de Exatas</h3>
-    <p>Discussão sobre a proporção de docentes mulheres em matérias como Física e Matemática no IFRN...</p>
-    <a href="{% url 'forum_detalhe' %}" class="btn">Ver Discussão</a>
+<h1 class="section-title">Blog & Comunidade</h1>
+<span class="section-subtitle">■ Notícias, Artigos e Discussões</span>
+
+{% if user.is_authenticated %}
+<div class="box-panel" style="background-color: var(--mauve);">
+    <h3 style="margin-bottom: 15px;">Publicar Nova Notícia no Blog</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Título da Notícia / Debate</label>
+            <input type="text" name="titulo" class="form-control" required placeholder="Ex: Mulheres na Engenharia de Software no IFRN">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label>Categoria / Tema</label>
+                <input type="text" name="categoria" class="form-control" placeholder="Ex: Pesquisa, Evento, Biografia">
+            </div>
+            <div class="form-group">
+                <label>Link da Foto (URL da mulher/tema)</label>
+                <input type="url" name="imagem_url" class="form-control" placeholder="https://...">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Conteúdo</label>
+            <textarea name="conteudo" rows="3" class="form-control" required placeholder="Escreva o texto da publicação..."></textarea>
+        </div>
+        <button type="submit" class="btn-pill">Publicar Notícia</button>
+    </form>
 </div>
-<div class="card">
-    <h3>Iniciativas de incentivo às alunas em Tecnologia</h3>
-    <p>Projetos de extensão voltados para atrair mais alunas para as áreas de Computação...</p>
-    <a href="{% url 'forum_detalhe' %}" class="btn">Ver Discussão</a>
+{% else %}
+<div class="box-panel" style="text-align: center;">
+    <p style="margin-bottom: 15px;">Faça login para publicar notícias no blog e participar das discussões.</p>
+    <a href="{% url 'login' %}" class="btn-pill">Fazer Login / Cadastrar</a>
+</div>
+{% endif %}
+
+<div class="box-panel" style="padding: 20px; margin-bottom: 30px;">
+    <form method="GET" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 12px; align-items: end;">
+        <div>
+            <label style="display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px;">Pesquisar Assunto</label>
+            <input type="text" name="busca" value="{{ busca_atual }}" class="form-control" placeholder="Digite uma palavra-chave...">
+        </div>
+
+        <div>
+            <label style="display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px;">Tema / Categoria</label>
+            <select name="categoria" class="form-control">
+                <option value="">Todos os temas</option>
+                {% for cat in categorias_disponiveis %}
+                    <option value="{{ cat }}" {% if cat == categoria_atual %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label style="display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px;">Autora</label>
+            <select name="autora" class="form-control">
+                <option value="">Todas as autoras</option>
+                {% for autora in autoras_disponiveis %}
+                    <option value="{{ autora.username }}" {% if autora.username == autora_atual %}selected{% endif %}>{{ autora.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+            <button type="submit" class="btn-pill">Filtrar</button>
+            {% if busca_atual or categoria_atual or autora_atual %}
+                <a href="{% url 'forum_lista' %}" class="btn-pill btn-outline">Limpar</a>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if categorias_disponiveis %}
+    <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-light); display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <span style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Temas rápidos:</span>
+        <a href="{% url 'forum_lista' %}" class="badge-cat" style="text-decoration: none; {% if not categoria_atual %}background: var(--berry); color: #fff;{% endif %}">Todos</a>
+        {% for cat in categorias_disponiveis %}
+            <a href="?categoria={{ cat|urlencode }}" class="badge-cat" style="text-decoration: none; {% if cat == categoria_atual %}background: var(--berry); color: #fff;{% endif %}">{{ cat }}</a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<div class="grid-3">
+    {% for post in page_obj %}
+    <div class="card-editorial">
+        <img src="{{ post.imagem_url }}" alt="{{ post.titulo }}">
+        <div class="card-body">
+            <span class="badge-cat">{{ post.categoria }}</span>
+            <h3>{{ post.titulo }}</h3>
+            <p style="font-size: 12px; color: var(--berry); font-weight: bold; margin: 5px 0;">Por {{ post.autor.username }}</p>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">{{ post.conteudo|truncatewords:20 }}</p>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <a href="{% url 'forum_detalhe' post.id %}" class="btn-pill">Ler & Comentar</a>
+                
+                {% if user == post.autor or user.is_superuser or user.is_staff %}
+                    <a href="{% url 'deletar_post' post.id %}" class="btn-pill btn-danger" onclick="return confirm('Apagar esta publicação?')">Excluir</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="box-panel" style="grid-column: 1 / -1; text-align: center;">
+        <p style="margin-bottom: 10px;">Nenhuma publicação encontrada com os filtros selecionados.</p>
+        <a href="{% url 'forum_lista' %}" class="btn-pill btn-outline">Ver Todas as Publicações</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<div class="pagination-bar">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if busca_atual %}&busca={{ busca_atual|urlencode }}{% endif %}{% if categoria_atual %}&categoria={{ categoria_atual|urlencode }}{% endif %}{% if autora_atual %}&autora={{ autora_atual|urlencode }}{% endif %}" class="btn-pill btn-outline">← Anterior</a>
+    {% endif %}
+
+    <span class="pagination-info">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if busca_atual %}&busca={{ busca_atual|urlencode }}{% endif %}{% if categoria_atual %}&categoria={{ categoria_atual|urlencode }}{% endif %}{% if autora_atual %}&autora={{ autora_atual|urlencode }}{% endif %}" class="btn-pill">Próxima →</a>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="page-nav-footer">
+    <a href="{% url 'pesquisa' %}" class="nav-arrow-btn">← Anterior: Pesquisa</a>
+    <a href="{% url 'home' %}" class="nav-arrow-btn">Voltar ao Início ↺</a>
 </div>
 {% endblock %}
