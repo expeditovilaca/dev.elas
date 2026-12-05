@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Painel ADM — ELAS.dev{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px;">
+    <div>
+        <h1 class="section-title">Painel de Gerenciamento ADM</h1>
+        <span class="section-subtitle" style="margin-bottom: 0;">■ Controle de Conteúdo do Site e Fórum</span>
+    </div>
+    <a href="/admin/" class="btn-pill btn-outline">Acessar Django Admin (/admin)</a>
+</div>
+
+<div class="box-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2>Personalidades ({{ personalidades.count }})</h2>
+        <a href="{% url 'adm_nova_personalidade' %}" class="btn-pill">+ Nova Personalidade</a>
+    </div>
+    {% for p in personalidades %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-light); gap: 10px;">
+        <div>
+            <strong>{{ p.nome }}</strong> {% if p.destaque_principal %}<span class="badge-cat">Destaque Home</span>{% endif %}
+            <p style="font-size: 13px; color: var(--text-muted);">{{ p.titulo }} · {{ p.categoria }}</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <a href="{% url 'adm_editar_personalidade' p.id %}" class="btn-pill btn-outline" style="padding: 6px 14px; font-size: 12px;">Editar</a>
+            <a href="{% url 'adm_deletar_personalidade' p.id %}" class="btn-pill btn-danger" onclick="return confirm('Remover esta personalidade?')">Excluir</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Nenhuma personalidade cadastrada.</p>
+    {% endfor %}
+</div>
+
+<div class="box-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2>Cards Pioneiras & Eixos — Tela Inicial ({{ pioneiras.count }})</h2>
+        <a href="{% url 'adm_nova_pioneira' %}" class="btn-pill">+ Novo Card Home</a>
+    </div>
+    {% for item in pioneiras %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-light); gap: 10px;">
+        <div>
+            <strong>#{{ item.ordem }} — {{ item.titulo }}</strong>
+            <p style="font-size: 13px; color: var(--text-muted);">{{ item.categoria }} · Destino: {{ item.link_destino }}</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <a href="{% url 'adm_editar_pioneira' item.id %}" class="btn-pill btn-outline" style="padding: 6px 14px; font-size: 12px;">Editar</a>
+            <a href="{% url 'adm_deletar_pioneira' item.id %}" class="btn-pill btn-danger" onclick="return confirm('Remover este card da tela inicial?')">Excluir</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Nenhum card cadastrado na tela inicial.</p>
+    {% endfor %}
+</div>
+
+<div class="box-panel">
+    <h2 style="margin-bottom: 15px;">Publicações do Blog / Fórum ({{ posts.count }})</h2>
+    {% for post in posts %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-light); gap: 10px;">
+        <div>
+            <strong>{{ post.titulo }}</strong>
+            <p style="font-size: 13px; color: var(--text-muted);">Autor: {{ post.autor.username }} | Categoria: {{ post.categoria }}</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <a href="{% url 'forum_detalhe' post.id %}" class="btn-pill btn-outline" style="padding: 6px 14px; font-size: 12px;">Ver</a>
+            <a href="{% url 'deletar_post' post.id %}?next=adm" class="btn-pill btn-danger" onclick="return confirm('Excluir publicação definitivamente?')">Excluir Post</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Nenhuma publicação cadastrada.</p>
+    {% endfor %}
+</div>
+
+<div class="box-panel">
+    <h2 style="margin-bottom: 15px;">Comentários ({{ comentarios.count }})</h2>
+    {% for comentario in comentarios %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-light); gap: 10px;">
+        <div>
+            <p><strong>{{ comentario.autor.username }}</strong> em <em>{{ comentario.post.titulo }}</em>:</p>
+            <p style="font-size: 14px; color: var(--text-muted);">"{{ comentario.texto }}"</p>
+        </div>
+        <a href="{% url 'deletar_comentario' comentario.id %}?next=adm" class="btn-pill btn-danger" onclick="return confirm('Excluir comentário?')">Excluir</a>
+    </div>
+    {% empty %}
+    <p>Nenhum comentário cadastrado.</p>
+    {% endfor %}
+</div>
+{% endblock %}

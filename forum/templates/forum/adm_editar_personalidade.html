@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}{% if pers %}Editar{% else %}Nova{% endif %} Personalidade — ELAS.dev{% endblock %}
+
+{% block content %}
+<a href="{% url 'painel_adm' %}" style="color: var(--berry); font-weight: bold; text-decoration: none;">← Voltar ao Painel ADM</a>
+
+<h1 class="section-title" style="margin-top: 15px;">{% if pers %}Editar{% else %}Adicionar{% endif %} Personalidade</h1>
+<span class="section-subtitle">■ Informações exibidas na página de Personalidades</span>
+
+<div class="box-panel">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Nome Completo *</label>
+            <input type="text" name="nome" class="form-control" required value="{{ pers.nome|default:'' }}" placeholder="Ex: Augusta Ada King (Ada Lovelace)">
+        </div>
+        <div class="form-group">
+            <label>Subtítulo / Feito Principal *</label>
+            <input type="text" name="titulo" class="form-control" required value="{{ pers.titulo|default:'' }}" placeholder="Ex: A Primeira Programadora da História">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label>Categoria</label>
+                <input type="text" name="categoria" class="form-control" value="{{ pers.categoria|default:'História da Computação' }}">
+            </div>
+            <div class="form-group">
+                <label>URL da Foto</label>
+                <input type="url" name="imagem_url" class="form-control" value="{{ pers.imagem_url|default:'' }}" placeholder="https://...">
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label>Nascimento</label>
+                <input type="text" name="nascimento" class="form-control" value="{{ pers.nascimento|default:'' }}" placeholder="Ex: 10/12/1815">
+            </div>
+            <div class="form-group">
+                <label>Área de Atuação</label>
+                <input type="text" name="area" class="form-control" value="{{ pers.area|default:'' }}" placeholder="Ex: Matemática">
+            </div>
+            <div class="form-group">
+                <label>Legado</label>
+                <input type="text" name="legado" class="form-control" value="{{ pers.legado|default:'' }}" placeholder="Ex: Primeiro algoritmo">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Biografia *</label>
+            <textarea name="biografia" rows="5" class="form-control" required>{{ pers.biografia|default:'' }}</textarea>
+        </div>
+        <div class="form-group">
+            <label>Citação Marcante (Opcional)</label>
+            <input type="text" name="citacao" class="form-control" value="{{ pers.citacao|default:'' }}">
+        </div>
+        <div class="form-group">
+            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" name="destaque_principal" {% if pers.destaque_principal %}checked{% endif %}>
+                Exibir esta foto como destaque no topo da Página Inicial
+            </label>
+        </div>
+        <button type="submit" class="btn-pill">Salvar Personalidade</button>
+    </form>
+</div>
+{% endblock %}
