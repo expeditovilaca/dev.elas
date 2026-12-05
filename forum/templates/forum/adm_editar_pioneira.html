@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{% if pion %}Editar{% else %}Novo{% endif %} Card Home — ELAS.dev{% endblock %}
+
+{% block content %}
+<a href="{% url 'painel_adm' %}" style="color: var(--berry); font-weight: bold; text-decoration: none;">← Voltar ao Painel ADM</a>
+
+<h1 class="section-title" style="margin-top: 15px;">{% if pion %}Editar{% else %}Novo{% endif %} Card — Pioneiras & Eixos</h1>
+<span class="section-subtitle">■ Exibido na grade principal da Página Inicial</span>
+
+<div class="box-panel">
+    <form method="POST">
+        {% csrf_token %}
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label>Título do Card *</label>
+                <input type="text" name="titulo" class="form-control" required value="{{ pion.titulo|default:'' }}" placeholder="Ex: Grace Hopper">
+            </div>
+            <div class="form-group">
+                <label>Ordem de Exibição</label>
+                <input type="number" name="ordem" class="form-control" value="{{ pion.ordem|default:1 }}">
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label>Categoria / Tag *</label>
+                <input type="text" name="categoria" class="form-control" required value="{{ pion.categoria|default:'' }}" placeholder="Ex: Engenharia de Software">
+            </div>
+            <div class="form-group">
+                <label>URL da Imagem</label>
+                <input type="url" name="imagem_url" class="form-control" value="{{ pion.imagem_url|default:'' }}" placeholder="https://...">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Descrição Curta *</label>
+            <textarea name="descricao" rows="3" class="form-control" required>{{ pion.descricao|default:'' }}</textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label>Texto do Botão</label>
+                <input type="text" name="texto_botao" class="form-control" value="{{ pion.texto_botao|default:'Ver Biografia' }}">
+            </div>
+            <div class="form-group">
+                <label>Link de Destino (Rota)</label>
+                <input type="text" name="link_destino" class="form-control" value="{{ pion.link_destino|default:'/personalidade/' }}" placeholder="/personalidade/ ou /indicadores/">
+            </div>
+        </div>
+        <button type="submit" class="btn-pill">Salvar Card da Home</button>
+    </form>
+</div>
+{% endblock %}
