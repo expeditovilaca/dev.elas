@@ -1,9 +1,19 @@
 {% extends 'base.html' %}
+{% block title %}Indicadores — ELAS.dev{% endblock %}
+
 {% block content %}
-<h2>Indicadores da Pesquisa</h2>
-<div class="card">
-    <h3>Docentes Femininas nas Exatas</h3>
-    <p>Percentuais estimados e levantamento inicial nos diferentes campi do IFRN.</p>
+<span class="section-subtitle">■ Levantamento Institucional</span>
+<h1 class="section-title" style="margin-bottom: 30px;">Indicadores da Pesquisa</h1>
+
+<div class="box-panel">
+    <span class="badge-cat">Dados IFRN</span>
+    <h3 style="margin: 10px 0;">Docentes Femininas nas Exatas e Tecnologia</h3>
+    <p style="margin-bottom: 15px;">Percentuais estimados e levantamento inicial nos diferentes campi do IFRN sobre a distribuição de gênero nos departamentos acadêmicos.</p>
     <p><small><strong>Fonte:</strong> Dados institucionais preliminares (2026).</small></p>
+</div>
+
+<div class="page-nav-footer">
+    <a href="{% url 'personalidade' %}" class="nav-arrow-btn">← Anterior: Personalidades</a>
+    <a href="{% url 'pesquisa' %}" class="nav-arrow-btn">Próxima Página: Eixos da Pesquisa →</a>
 </div>
 {% endblock %}
