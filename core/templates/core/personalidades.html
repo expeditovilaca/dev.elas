@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Personalidades — ELAS.dev{% endblock %}
+
+{% block content %}
+<span class="section-subtitle">■ Mulheres na Ciência e Tecnologia</span>
+<h1 class="section-title" style="margin-bottom: 30px;">Personalidades em Destaque</h1>
+
+{% for p in page_obj %}
+<div class="box-panel bio-grid">
+    <div>
+        <img src="{{ p.imagem_url }}" alt="{{ p.nome }}" class="bio-photo">
+        <div style="margin-top: 15px; background: var(--mauve); padding: 15px; border-radius: 12px; font-size: 14px;">
+            {% if p.nascimento %}<p><strong>Nascimento:</strong> {{ p.nascimento }}</p>{% endif %}
+            {% if p.area %}<p><strong>Área:</strong> {{ p.area }}</p>{% endif %}
+            {% if p.legado %}<p><strong>Legado:</strong> {{ p.legado }}</p>{% endif %}
+        </div>
+    </div>
+
+    <div>
+        <span class="badge-cat">{{ p.categoria }}</span>
+        <h2 style="margin-bottom: 5px;">{{ p.nome }}</h2>
+        <h4 style="color: var(--berry); margin-bottom: 15px;">{{ p.titulo }}</h4>
+        
+        <p style="margin-bottom: 15px; white-space: pre-line;">{{ p.biografia }}</p>
+        
+        {% if p.citacao %}
+        <div style="border-left: 4px solid var(--berry); padding-left: 15px; margin: 25px 0; font-style: italic; color: var(--text-muted);">
+            "{{ p.citacao }}"
+        </div>
+        {% endif %}
+        
+        <a href="{% url 'forum_lista' %}" class="btn-pill">Debater no Blog / Fórum</a>
+    </div>
+</div>
+{% empty %}
+<div class="box-panel" style="text-align: center;">
+    <p>Nenhuma personalidade cadastrada no momento.</p>
+</div>
+{% endfor %}
+
+{% if page_obj.has_other_pages %}
+<div class="pagination-bar">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn-pill btn-outline">← Anterior</a>
+    {% endif %}
+
+    <span class="pagination-info">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn-pill">Próxima →</a>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="page-nav-footer">
+    <a href="{% url 'home' %}" class="nav-arrow-btn">← Voltar para Início</a>
+    <a href="{% url 'indicadores' %}" class="nav-arrow-btn">Próxima Página: Indicadores →</a>
+</div>
+{% endblock %}

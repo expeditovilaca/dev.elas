@@ -1,9 +1,72 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="card">
-    <h1>A Ausência da Representatividade Feminina na Docência no IFRN</h1>
-    <p>Uma investigação sobre a equidade de gênero e a presença docente nas áreas STEM (Ciência, Tecnologia, Engenharia e Matemática).</p>
-    <a href="{% url 'pesquisa' %}" class="btn">Conhecer a Pesquisa</a>
-    <a href="{% url 'indicadores' %}" class="btn">Ver Indicadores</a>
+
+<section class="hero-banner">
+    <div>
+        <span class="badge-cat">IFRN · Ciência & Tecnologia</span>
+        <h1>A Representatividade Feminina na Docência</h1>
+        <p>Visibilidade, dados históricos e comunidade para fortalecer a presença de mulheres nas áreas STEM e na educação tecnológica.</p>
+        <a href="{% url 'pesquisa' %}" class="btn-pill">Conhecer Pesquisa</a>
+        <a href="{% url 'personalidade' %}" class="btn-pill btn-outline" style="margin-left: 8px;">
+            Destaque: {{ destaque.nome|default:"Ada Lovelace" }}
+        </a>
+    </div>
+    <div>
+        <img src="{{ destaque.imagem_url|default:'https://upload.wikimedia.org/wikipedia/commons/a/a4/Ada_Lovelace_portrait.jpg' }}" alt="Destaque" class="hero-img">
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Pioneiras & Eixos</h2>
+    <span class="section-subtitle">■ Referências do Projeto</span>
+
+    <div class="grid-3">
+        {% for item in pioneiras %}
+        <div class="card-editorial">
+            <img src="{{ item.imagem_url }}" alt="{{ item.titulo }}">
+            <div class="card-body">
+                <span class="badge-cat">{{ item.categoria }}</span>
+                <h3>{{ item.titulo }}</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin: 10px 0;">{{ item.descricao }}</p>
+                <a href="{{ item.link_destino }}" class="btn-pill btn-outline">{{ item.texto_botao }}</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="box-panel" style="grid-column: 1 / -1; text-align: center;">
+            <p>Nenhum card cadastrado ainda. O administrador pode adicionar itens pelo <strong>Painel ADM</strong>.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="blog-showcase">
+    <div class="blog-giant-text">BLOG</div>
+    <div class="grid-3 blog-cards-overlay">
+        {% for post in ultimos_posts %}
+        <div class="card-editorial">
+            <img src="{{ post.imagem_url }}" alt="{{ post.titulo }}">
+            <div class="card-body">
+                <span class="badge-cat">{{ post.categoria }}</span>
+                <h3>{{ post.titulo }}</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin: 10px 0;">{{ post.conteudo|truncatewords:15 }}</p>
+                <a href="{% url 'forum_detalhe' post.id %}" class="btn-pill">Ler Notícia</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="card-editorial">
+            <div class="card-body">
+                <span class="badge-cat">Comunidade</span>
+                <h3>Nenhuma notícia publicada ainda</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin: 10px 0;">Acesse o Blog/Fórum para publicar a primeira notícia da comunidade.</p>
+                <a href="{% url 'forum_lista' %}" class="btn-pill">Ir para o Blog</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="page-nav-footer">
+    <span></span>
+    <a href="{% url 'personalidade' %}" class="nav-arrow-btn">Próxima Página: Personalidades →</a>
 </div>
 {% endblock %}

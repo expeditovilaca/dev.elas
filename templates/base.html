@@ -4,24 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IFRN Docência</title>
+    <title>{% block title %}ELAS.dev — Representatividade na Docência{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     <header>
-        <div class="logo">IFRN <span>Docência</span></div>
+        <a href="{% url 'home' %}" class="logo">ELAS<span>.dev</span></a>
         <nav>
             <a href="{% url 'home' %}">Início</a>
-            <a href="{% url 'pesquisa' %}">Pesquisa</a>
+            <a href="{% url 'personalidade' %}">Personalidade</a>
             <a href="{% url 'indicadores' %}">Indicadores</a>
-            <a href="{% url 'forum_lista' %}">Fórum</a>
+            <a href="{% url 'pesquisa' %}">Pesquisa</a>
+            <a href="{% url 'forum_lista' %}">Blog / Fórum</a>
+
+            {% if user.is_authenticated %}
+                {% if user.is_superuser or user.is_staff %}
+                    <a href="{% url 'painel_adm' %}" class="btn-pill" style="padding: 6px 16px; font-size: 12px;">Painel ADM</a>
+                {% endif %}
+                <span style="font-size: 13px; color: var(--text-muted);">Olá, <strong>{{ user.username }}</strong></span>
+                <a href="{% url 'logout' %}" class="btn-pill btn-outline">Sair</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-pill">Entrar</a>
+            {% endif %}
         </nav>
     </header>
+
     <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-box {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                    <span>{{ message }}</span>
+                    <button onclick="this.parentElement.style.display='none'" style="background:none; border:none; font-weight:bold; cursor:pointer; font-size:16px;">×</button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
         {% block content %}{% endblock %}
     </main>
+
     <footer>
-        <p>© 2026 Representatividade Feminina na Docência IFRN</p>
+        <div class="footer-grid">
+            <div>
+                <h3 style="font-size: 22px; margin-bottom: 10px;">ELAS.dev</h3>
+                <p style="font-size: 14px; color: var(--mauve);">Investigação sobre equidade de gênero e presença docente feminina no IFRN.</p>
+            </div>
+            <div>
+                <p><strong>Navegação</strong></p>
+                <p><a href="{% url 'home' %}">Início</a> · <a href="{% url 'personalidade' %}">Personalidades</a> · <a href="{% url 'indicadores' %}">Indicadores</a> · <a href="{% url 'forum_lista' %}">Blog</a></p>
+            </div>
+        </div>
     </footer>
 </body>
 </html>
