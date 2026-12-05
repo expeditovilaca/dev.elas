@@ -1,12 +1,24 @@
 {% extends 'base.html' %}
+{% block title %}Pesquisa — ELAS.dev{% endblock %}
+
 {% block content %}
-<h2>Eixos do Estudo</h2>
-<div class="card">
-    <h3>1. Trajetória Histórica</h3>
+<span class="section-subtitle">■ Metodologia e Estrutura</span>
+<h1 class="section-title" style="margin-bottom: 30px;">Eixos do Estudo</h1>
+
+<div class="box-panel">
+    <span class="badge-cat">Eixo 01</span>
+    <h3 style="margin: 10px 0;">Trajetória Histórica</h3>
     <p>Evolução e marcos da presença de professoras ao longo da história da instituição.</p>
 </div>
-<div class="card">
-    <h3>2. Segregação por Áreas</h3>
-    <p>Análise comparativa da concentração feminina entre áreas de Humanas e Exatas.</p>
+
+<div class="box-panel">
+    <span class="badge-cat">Eixo 02</span>
+    <h3 style="margin: 10px 0;">Segregação por Áreas</h3>
+    <p>Análise comparativa da concentração feminina entre áreas de Humanas, Exatas e Computação.</p>
+</div>
+
+<div class="page-nav-footer">
+    <a href="{% url 'indicadores' %}" class="nav-arrow-btn">← Anterior: Indicadores</a>
+    <a href="{% url 'forum_lista' %}" class="nav-arrow-btn">Ir para o Blog / Fórum →</a>
 </div>
 {% endblock %}
